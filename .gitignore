@@ -43,3 +43,9 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Release secrets (tokens never commit)
+scripts/.release.env
+
+# Release artifacts
+/dist/
