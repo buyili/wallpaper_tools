@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
+import 'package:window_manager/window_manager.dart';
 
 import 'main_page/file_drop.dart';
 import 'main_page/resize_opt.dart';
@@ -47,6 +48,30 @@ class _MainPageState extends State<MainPage> {
     );
   }
 
+  Future<void> _confirmExit() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder:
+          (dialogContext) => AlertDialog(
+            title: const Text('退出'),
+            content: const Text('确定要退出应用吗？'),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: const Text('取消'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: const Text('退出'),
+              ),
+            ],
+          ),
+    );
+    if (confirmed == true) {
+      await windowManager.close();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return ScaffoldMessenger(
@@ -59,6 +84,11 @@ class _MainPageState extends State<MainPage> {
               tooltip: '关于',
               onPressed: () => showAboutDialogWidget(context),
               icon: const Icon(Icons.info_outline),
+            ),
+            IconButton(
+              tooltip: '退出',
+              onPressed: _confirmExit,
+              icon: const Icon(Icons.power_settings_new),
             ),
           ],
         ),
