@@ -1,0 +1,2 @@
+# 仓库统一使用 LF 换行，避免 Flutter 重新生成平台文件时产生换行噪声
+* text=auto eol=lf
