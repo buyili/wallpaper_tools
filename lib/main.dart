@@ -11,7 +11,6 @@ Future<void> main() async {
   WindowOptions windowOptions = WindowOptions(
     size: Size(1280, 720),
     center: true,
-    backgroundColor: Colors.transparent,
     skipTaskbar: false,
     titleBarStyle: TitleBarStyle.normal,
   );
@@ -49,7 +48,45 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
+      darkTheme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.deepPurple,
+          brightness: Brightness.dark,
+        ),
+      ),
+      themeMode: ThemeMode.system,
+      builder:
+          (context, child) =>
+              _AppThemeSync(child: child ?? const SizedBox.shrink()),
       home: MainPage(),
     );
   }
+}
+
+/// 同步系统主题：将系统主题的明暗同步到应用，系统主题切换时自动更新。
+class _AppThemeSync extends StatefulWidget {
+  const _AppThemeSync({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_AppThemeSync> createState() => _AppThemeSyncState();
+}
+
+class _AppThemeSyncState extends State<_AppThemeSync> {
+  Brightness? _appliedBrightness;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final brightness = Theme.of(context).brightness;
+    if (brightness == _appliedBrightness) {
+      return;
+    }
+    _appliedBrightness = brightness;
+    windowManager.setBrightness(brightness);
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
