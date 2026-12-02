@@ -132,13 +132,17 @@ class _FileDropWidgetState extends ConsumerState<FileDropWidget> {
                     const SizedBox(width: 10),
                     FilledButton(
                       onPressed:
-                      selectedFiles.isNotEmpty ? _toggleMagickSuffixToPNG : null,
+                          selectedFiles.isNotEmpty
+                              ? _toggleMagickSuffixToPNG
+                              : null,
                       child: const Text("Suffix to PNG"),
                     ),
                     const SizedBox(width: 10),
                     FilledButton(
                       onPressed:
-                          selectedFiles.isNotEmpty ? _toggleMagickSuffixToJPG : null,
+                          selectedFiles.isNotEmpty
+                              ? _toggleMagickSuffixToJPG
+                              : null,
                       child: const Text("Suffix to JPG"),
                     ),
                     const SizedBox(width: 16),
@@ -154,20 +158,23 @@ class _FileDropWidgetState extends ConsumerState<FileDropWidget> {
 
             const SizedBox(height: 10),
 
-            Container(
-              height: 450,
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey, width: 1),
-                borderRadius: const BorderRadius.all(Radius.circular(8.0)),
-                color:
-                    _dragging
-                        ? Colors.black26
-                        : Theme.of(context).primaryColor.withValues(alpha: 0.1),
+            Expanded(
+              child: Container(
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey, width: 1),
+                  borderRadius: const BorderRadius.all(Radius.circular(8.0)),
+                  color:
+                      _dragging
+                          ? Colors.black26
+                          : Theme.of(
+                            context,
+                          ).primaryColor.withValues(alpha: 0.1),
+                ),
+                child:
+                    selectedFiles.isEmpty
+                        ? const Center(child: Text("Drag and drop images here"))
+                        : ImageListWidget(),
               ),
-              child:
-                  selectedFiles.isEmpty
-                      ? const Center(child: Text("Drag and drop images here"))
-                      : ImageListWidget(),
             ),
 
             SizedBox(height: 16),
