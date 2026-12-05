@@ -6,8 +6,8 @@ A new Flutter project.
 
 | 项 | 版本 / 配置 |
 | --- | --- |
-| Flutter | 3.32.5（stable，revision `fcf2c11572`） |
-| Dart | 3.8.1（随 Flutter 3.32.5 的 Tools 提供） |
+| Flutter | 3.35.7（stable，revision `fcf2c11572`） |
+| Dart | 3.9.2（随 Flutter 3.35.7 的 Tools 提供） |
 | Dart SDK 约束 | `^3.7.2`（见 `pubspec.yaml`） |
 | 已启用平台 | Windows、Android、Web |
 | Pub 镜像 | `PUB_HOSTED_URL=https://pub.flutter-io.cn` |
